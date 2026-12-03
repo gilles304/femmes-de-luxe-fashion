@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --noir: #111111;
+  --noir-soft: #181818;
+  --champagne: #e8dccb;
+  --dore: #c6a15b;
+  --dore-light: #d9bc82;
+  --ivoire: #faf8f4;
+  --brun: #554238;
+  --gris: #eaeaea;
+}
+
+@theme inline {
+  --color-noir: var(--noir);
+  --color-champagne: var(--champagne);
+  --color-dore: var(--dore);
+  --color-ivoire: var(--ivoire);
+  --color-brun: var(--brun);
+  --color-gris: var(--gris);
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--ivoire);
+  color: var(--noir);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #c6a15b;
+  color: #101010;
+}
+
+/* Luxury thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6a15b;
+}
+
+/* Editorial underline hover utility */
+.editorial-link {
+  position: relative;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
